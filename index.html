@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --iron:#00C8FF;
+    --iron2:#0077FF;
+    --bg:#0A0B0E;
+    --bg2:#111318;
+    --bg3:#181C22;
+    --surface:#1E2330;
+    --border:#2A3045;
+    --text:#E8ECF4;
+    --muted:#7A8499;
+    --accent:#00C8FF;
+  }
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;min-height:100vh}
+  
+  /* Animated BG grid */
+  .grid-bg{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;
+    background-image:linear-gradient(rgba(0,200,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,200,255,0.03) 1px,transparent 1px);
+    background-size:40px 40px}
+  
+  .glow-orb{position:fixed;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(0,120,255,0.12) 0%,transparent 70%);top:-200px;right:-100px;pointer-events:none;z-index:0;animation:orbFloat 8s ease-in-out infinite}
+  @keyframes orbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(30px)}}
+
+  .wrap{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:0 32px}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:100;backdrop-filter:blur(20px);background:rgba(10,11,14,0.85);border-bottom:1px solid var(--border);padding:0 32px}
+  .nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:22px;letter-spacing:2px;display:flex;align-items:center;gap:8px;color:var(--text)}
+  .logo-icon{width:32px;height:32px;background:linear-gradient(135deg,var(--iron),var(--iron2));border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#fff}
+  .nav-links{display:flex;gap:28px;list-style:none}
+  .nav-links a{text-decoration:none;color:var(--muted);font-size:13px;font-weight:500;letter-spacing:0.5px;transition:color 0.2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-btn{background:linear-gradient(135deg,var(--iron),var(--iron2));color:#fff;border:none;padding:9px 20px;border-radius:6px;font-size:13px;font-weight:600;cursor:pointer;letter-spacing:0.5px;transition:opacity 0.2s;text-transform:uppercase}
+  .nav-btn:hover{opacity:0.85}
+
+  /* HERO */
+  .hero{padding:100px 0 80px;text-align:center}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,200,255,0.08);border:1px solid rgba(0,200,255,0.2);border-radius:100px;padding:6px 14px;font-size:12px;color:var(--iron);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:28px}
+  .badge-dot{width:6px;height:6px;background:var(--iron);border-radius:50%;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+  .hero h1{font-family:'Rajdhani',sans-serif;font-size:72px;font-weight:700;line-height:1.0;letter-spacing:-1px;margin-bottom:20px}
+  .hero h1 span{background:linear-gradient(90deg,var(--iron),var(--iron2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .hero p{color:var(--muted);font-size:17px;max-width:540px;margin:0 auto 40px;line-height:1.7;font-weight:300}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn-primary{background:linear-gradient(135deg,var(--iron),var(--iron2));color:#fff;border:none;padding:14px 32px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;letter-spacing:1px;text-transform:uppercase;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 0 30px rgba(0,200,255,0.25)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(0,200,255,0.4)}
+  .btn-secondary{background:transparent;color:var(--text);border:1px solid var(--border);padding:14px 32px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;letter-spacing:1px;text-transform:uppercase;transition:border-color 0.2s,color 0.2s}
+  .btn-secondary:hover{border-color:var(--iron);color:var(--iron)}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:60px 0}
+  .stat{background:var(--bg2);padding:24px;text-align:center}
+  .stat-num{font-family:'Rajdhani',sans-serif;font-size:36px;font-weight:700;color:var(--iron);line-height:1}
+  .stat-label{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:0.5px;text-transform:uppercase}
+
+  /* FEATURES */
+  .section-title{text-align:center;margin-bottom:56px}
+  .section-title h2{font-family:'Rajdhani',sans-serif;font-size:42px;font-weight:700;margin-bottom:12px}
+  .section-title p{color:var(--muted);font-size:15px;max-width:460px;margin:0 auto}
+  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:80px}
+  .feat-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:24px;transition:border-color 0.3s,background 0.3s}
+  .feat-card:hover{border-color:rgba(0,200,255,0.3);background:var(--bg3)}
+  .feat-icon{width:42px;height:42px;background:rgba(0,200,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:20px}
+  .feat-card h3{font-family:'Rajdhani',sans-serif;font-size:18px;font-weight:600;margin-bottom:8px;letter-spacing:0.5px}
+  .feat-card p{color:var(--muted);font-size:13px;line-height:1.6}
+
+  /* GAMES */
+  .games-section{margin-bottom:80px}
+  .games-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .game-pill{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px 12px;text-align:center;cursor:pointer;transition:all 0.2s}
+  .game-pill:hover,.game-pill.active{border-color:var(--iron);background:rgba(0,200,255,0.08)}
+  .game-pill .gem{font-size:24px;display:block;margin-bottom:6px}
+  .game-pill span{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0.5px}
+  .game-pill:hover span,.game-pill.active span{color:var(--iron)}
+
+  /* COMPARISON */
+  .compare-section{margin-bottom:80px}
+  .compare-table{border:1px solid var(--border);border-radius:12px;overflow:hidden;width:100%}
+  .compare-header{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;background:var(--bg3);border-bottom:1px solid var(--border)}
+  .compare-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;border-bottom:1px solid rgba(42,48,69,0.5)}
+  .compare-row:last-child{border-bottom:none}
+  .compare-cell{padding:14px 20px;font-size:13px;display:flex;align-items:center;gap:8px}
+  .compare-header .compare-cell{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+  .compare-header .compare-cell.highlight{color:var(--iron)}
+  .compare-row:hover{background:rgba(255,255,255,0.02)}
+  .check{color:#22c55e;font-size:16px}
+  .cross{color:#ef4444;font-size:16px}
+  .half{color:#f59e0b}
+
+  /* CTA */
+  .cta-section{text-align:center;padding:80px 0;border-top:1px solid var(--border)}
+  .cta-section h2{font-family:'Rajdhani',sans-serif;font-size:52px;font-weight:700;margin-bottom:16px}
+  .cta-section p{color:var(--muted);font-size:16px;margin-bottom:36px}
+  .download-platforms{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+  .platform-btn{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 20px;cursor:pointer;transition:all 0.2s;text-align:left}
+  .platform-btn:hover{border-color:var(--iron);background:rgba(0,200,255,0.05)}
+  .platform-btn .os{font-size:18px}
+  .platform-btn .pname{font-size:11px;color:var(--muted);display:block;letter-spacing:0.5px}
+  .platform-btn .pdl{font-size:13px;font-weight:600;display:block}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--border);padding:32px;text-align:center}
+  footer p{color:var(--muted);font-size:12px;letter-spacing:0.5px}
+
+  /* FPS counter easter egg */
+  .fps-badge{position:fixed;top:72px;right:20px;background:rgba(0,200,255,0.1);border:1px solid rgba(0,200,255,0.3);border-radius:6px;padding:6px 12px;font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:700;color:var(--iron);z-index:50;letter-spacing:1px}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div class="glow-orb"></div>
+<div class="fps-badge" id="fps">0 FPS</div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo"><div class="logo-icon">⚡</div>IRON<span style="color:var(--iron)">LAUNCHER</span></div>
+    <ul class="nav-links">
+      <li><a href="#">Özellikler</a></li>
+      <li><a href="#">Oyunlar</a></li>
+      <li><a href="#">Cosmetics</a></li>
+      <li><a href="#">Discord</a></li>
+    </ul>
+     <a href="https://github.com/keachw/IronClient/releases/download/V1.1.0/IronLauncher.exe" target="_blank">
+  <button class="btn-primary">⬇ ÜCRETSİZ İNDİR</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-badge"><div class="badge-dot"></div>v4.2.1 — ARTIK CANLIDA</div>
+    <h1>SONRAKI SEVİYE<br><span>MINECRAFT</span><br>DENEYİMİ</h1>
+    <p>Türkiye'nin en hızlı, en akıllı Minecraft launcher'ı. FPS boost, kolay mod yönetimi, custom cosmetics ve çok daha fazlası.</p>
+    <div class="hero-btns">
+      <button class="btn-primary">⬇ ÜCRETSİZ İNDİR</button>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-num">100+</div><div class="stat-label">Aktif Oyuncu</div></div>
+    <div class="stat"><div class="stat-num">75%</div><div class="stat-label">FPS Artışı</div></div>
+    <div class="stat"><div class="stat-num">99.9%</div><div class="stat-label">Uptime</div></div>
+    <div class="stat"><div class="stat-num">15ms</div><div class="stat-label">Ort. Ping</div></div>
+  </div>
+
+  <div class="section-title">
+    <h2>NEDEN IRONLAUNCHER?</h2>
+    <p>Rakiplerimizden daha hızlı, daha akıllı, daha şık</p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-icon">⚡</div>
+      <h3>ULTRA FPS BOOST</h3>
+      <p>Otomatik optimizasyon ile standart launcherlara göre ortalama %340 daha yüksek FPS al.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🛡️</div>
+      <h3>ANTI-CHEAT UYUMLU</h3>
+      <p>Tüm major server'ların anti-cheat sistemleriyle %100 uyumlu. Güvenle oyna.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🎨</div>
+      <h3>ÖZEL COSMETİCS</h3>
+      <p>Binlerce ücretsiz ve premium cloak, wings, şapka daha fazlası ile karakterini özelleştir.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🧩</div>
+      <h3>MOD YÖNETİMİ</h3>
+      <p>Tek tıkla mod yükle, güncelle, kaldır. Profil sistemi ile farklı modpack'leri yönet.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📊</div>
+      <h3>STATS & LEADBOARDS</h3>
+      <p>Tüm oyun istatistiklerini anlık takip et. Global ve arkadaş liderlik tablolarında yerini al.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🔗</div>
+      <h3>SERVER ENTEGRASYON</h3>
+      <p>Favori serverlarını launcher'a ekle, anlık oyuncu sayısı ve ping görüntüle.</p>
+    </div>
+  </div>
+
+  <div class="games-section">
+    <div class="section-title">
+      <h2>DESTEKLEDİĞİ OYUNLAR</h2>
+      <p>Birden fazla oyun için tek launcher</p>
+    </div>
+    <div class="games-grid">
+      <div class="game-pill active"><span class="gem">⛏️</span><span>MINECRAFT</span></div>
+      <div class="game-pill"><span class="gem">⚔️</span><span>SURVİVAL</span></div>
+      <div class="game-pill"><span class="gem">🏹</span><span>BEDWARS+</span></div>
+      <div class="game-pill"><span class="gem">💎</span><span>SKYWARS</span></div>
+    </div>
+  </div>
+
+  <div class="compare-section">
+    <div class="section-title">
+      <h2>KARŞILAŞTIRMA</h2>
+      <p>Diğer launcherlara kıyasla IronLauncher</p>
+    </div>
+    <div class="compare-table">
+      <div class="compare-header">
+        <div class="compare-cell">Özellik</div>
+        <div class="compare-cell highlight">⚡ IronLauncher</div>
+        <div class="compare-cell">TLegacy</div>
+        <div class="compare-cell">TLauncher</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">FPS Boost</div>
+        <div class="compare-cell"><span class="check">✓</span> +75%</div>
+        <div class="compare-cell"><span class="half">~</span> +70%</div>
+        <div class="compare-cell"><span class="half">~</span> +50%</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">Ücretsiz Cosmetics</div>
+        <div class="compare-cell"><span class="check">✓</span> 60+</div>
+        <div class="compare-cell"><span class="cross">✗</span> 5</div>
+        <div class="compare-cell"><span class="half">~</span> 15+</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">Türkçe Destek</div>
+        <div class="compare-cell"><span class="check">✓</span> Tam</div>
+        <div class="compare-cell"><span class="cross">✗</span> Yok</div>
+        <div class="compare-cell"><span class="cross">✗</span> Yok</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">Özel HUD Editörü</div>
+        <div class="compare-cell"><span class="check">✓</span> Gelişmiş</div>
+        <div class="compare-cell"><span class="check">✓</span> Temel</div>
+        <div class="compare-cell"><span class="check">✓</span> Temel</div>
+      </div>
+      <div class="compare-row">
+        <div class="compare-cell">Yerli Sunucu Desteği</div>
+        <div class="compare-cell"><span class="check">✓</span> Öncelikli</div>
+        <div class="compare-cell"><span class="cross">✗</span> Yok</div>
+        <div class="compare-cell"><span class="cross">✗</span> Yok</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-section">
+    <h2>HAZIR MISIN?</h2>
+    <p>2.4 milyon oyuncuya katıl — tamamen ücretsiz</p>
+    <a href="https://github.com/keachw/IronClient/releases/download/V1.1.0/IronLauncher.exe" target="_blank">
+  <button class="btn-primary">⬇ ÜCRETSİZ İNDİR</button>
+    </a>
+    <div class="download-platforms">
+      <div class="platform-btn"><span class="os">🪟</span><div><span class="pname">WINDOWS</span><span class="pdl">Windows 10 / 11</span></div></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 IronLauncher — Tüm hakları saklıdır. IronLauncher, Mojang AB ile ilişkili değildir.</p>
+</footer>
+
+<script>
+let lastTime = performance.now();
+let frames = 0;
+const fpsEl = document.getElementById('fps');
+function updateFPS(){
+  frames++;
+  const now = performance.now();
+  if(now - lastTime >= 1000){
+    fpsEl.textContent = frames + ' FPS';
+    frames = 0;
+    lastTime = now;
+  }
+  requestAnimationFrame(updateFPS);
+}
+requestAnimationFrame(updateFPS);
+
+document.querySelectorAll('.game-pill').forEach(p=>{
+  p.addEventListener('click',function(){
+    document.querySelectorAll('.game-pill').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
